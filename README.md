@@ -11,7 +11,7 @@ To start the test server on your computer:
 
 My purpose for writing this software was to practice how a real web application works from end to end as a software engineer: URL routing, views, templates, forms with validation, business rules (cart totals and stock checks), and a relational database with Django models.
 
-[Software Demo Video](PASTE_YOUR_YOUTUBE_LINK_HERE)
+[Software Demo Video](https://www.youtube.com/watch?v=kx2G2gSG8y4)
 
 # Web Pages
 
