@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Auto Accessories Store{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'catalog' %}">🚘 Auto Accessories Store</a>
+        <nav>
+            <a href="{% url 'catalog' %}">Catalog</a>
+            <a href="{% url 'cart' %}">Cart ({{ cart_count }})</a>
+            <a href="{% url 'manage' %}">Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% for message in messages %}
+            <div class="flash {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">Built with Django + SQLite · Simulated checkout, no real payments</footer>
+</body>
+</html>

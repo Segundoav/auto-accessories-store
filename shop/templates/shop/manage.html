@@ -1,0 +1,49 @@
+{% extends "shop/base.html" %}
+{% block title %}Admin - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>Admin: products</h1>
+<p><a class="button" href="{% url 'manage_new' %}">+ Add product</a></p>
+
+<table>
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>${{ p.price|floatformat:2 }}</td>
+            <td class="{% if p.stock == 0 %}out{% endif %}">{{ p.stock }}</td>
+            <td class="actions">
+                <a class="button small" href="{% url 'manage_edit' p.id %}">Edit</a>
+                <form method="post" action="{% url 'manage_delete' p.id %}" onsubmit="return confirm('Delete this product?');">
+                    {% csrf_token %}
+                    <button type="submit" class="small danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Latest orders</h2>
+{% if orders %}
+<table>
+    <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td><a href="{% url 'order_confirmation' o.id %}">#{{ o.id }}</a></td>
+            <td>{{ o.customer_name }}</td>
+            <td>${{ o.total|floatformat:2 }}</td>
+            <td>{{ o.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">No orders yet.</p>
+{% endif %}
+{% endblock %}

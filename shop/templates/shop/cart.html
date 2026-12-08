@@ -1,0 +1,43 @@
+{% extends "shop/base.html" %}
+{% block title %}Cart - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<table>
+    <thead>
+        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td><a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a></td>
+            <td>${{ item.product.price|floatformat:2 }}</td>
+            <td>
+                <form method="post" action="{% url 'cart_update' item.product.id %}" class="inline-form">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" required>
+                    <button type="submit" class="small">Update</button>
+                </form>
+            </td>
+            <td>${{ item.subtotal|floatformat:2 }}</td>
+            <td>
+                <form method="post" action="{% url 'cart_remove' item.product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="small danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3" class="right"><strong>Total</strong></td><td colspan="2"><strong>${{ total|floatformat:2 }}</strong></td></tr>
+    </tfoot>
+</table>
+<p>
+    <a class="link" href="{% url 'catalog' %}">&larr; Keep shopping</a>
+    <a class="button" href="{% url 'checkout' %}">Go to checkout</a>
+</p>
+{% else %}
+<p>Your cart is empty. <a class="link" href="{% url 'catalog' %}">Browse the catalog</a>.</p>
+{% endif %}
+{% endblock %}

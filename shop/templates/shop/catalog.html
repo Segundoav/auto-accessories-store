@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+{% block title %}Catalog - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>Catalog</h1>
+
+<form class="filters" method="get" action="{% url 'catalog' %}">
+    <label for="category">Category</label>
+    <select id="category" name="category">
+        <option value="">All categories</option>
+        {% for c in categories %}
+            <option value="{{ c.name }}" {% if c.name == selected_category %}selected{% endif %}>{{ c.icon }} {{ c.name }}</option>
+        {% endfor %}
+    </select>
+    <label for="q">Search</label>
+    <input id="q" type="text" name="q" value="{{ search }}" placeholder="Product name">
+    <button type="submit">Filter</button>
+    <a class="link" href="{% url 'catalog' %}">Clear</a>
+</form>
+
+{% if products %}
+<div class="grid">
+    {% for p in products %}
+    <article class="card">
+        {% if p.image %}<img class="photo" src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="icon">{{ p.icon }}</div>{% endif %}
+        <h2><a href="{% url 'product_detail' p.id %}">{{ p.name }}</a></h2>
+        <p class="muted">{{ p.category }}</p>
+        <p class="price">${{ p.price|floatformat:2 }}</p>
+        {% if p.stock > 0 %}
+            <p class="stock ok">{{ p.stock }} in stock</p>
+        {% else %}
+            <p class="stock out">Out of stock</p>
+        {% endif %}
+        <a class="button" href="{% url 'product_detail' p.id %}">View details</a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p>No products found. Try another category or search.</p>
+{% endif %}
+{% endblock %}

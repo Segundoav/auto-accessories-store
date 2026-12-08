@@ -1,0 +1,26 @@
+{% extends "shop/base.html" %}
+{% block title %}Checkout - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p class="muted">This is a simulated checkout. No payment is taken.</p>
+
+<div class="two-col">
+    <form method="post" action="{% url 'checkout' %}" class="stack">
+        {% csrf_token %}
+        {% include "shop/_field.html" with field=form.customer_name %}
+        {% include "shop/_field.html" with field=form.customer_email %}
+        {% include "shop/_field.html" with field=form.shipping_address %}
+        <button type="submit">Place order</button>
+    </form>
+
+    <aside class="summary">
+        <h2>Order summary</h2>
+        <ul>
+        {% for item in items %}
+            <li>{{ item.quantity }} x {{ item.product.name }} <span>${{ item.subtotal|floatformat:2 }}</span></li>
+        {% endfor %}
+        </ul>
+        <p class="total">Total: ${{ total|floatformat:2 }}</p>
+    </aside>
+</div>
+{% endblock %}

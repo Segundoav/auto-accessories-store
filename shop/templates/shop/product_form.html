@@ -1,0 +1,19 @@
+{% extends "shop/base.html" %}
+{% block title %}{% if mode == 'new' %}Add{% else %}Edit{% endif %} product - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>{% if mode == 'new' %}Add product{% else %}Edit product{% endif %}</h1>
+
+<form method="post" enctype="multipart/form-data" class="stack">
+    {% csrf_token %}
+    {% include "shop/_field.html" with field=form.name %}
+    {% include "shop/_field.html" with field=form.category %}
+    {% include "shop/_field.html" with field=form.price %}
+    {% include "shop/_field.html" with field=form.stock %}
+    {% include "shop/_field.html" with field=form.description %}
+    {% include "shop/_field.html" with field=form.image %}
+    <div>
+        <button type="submit">Save product</button>
+        <a class="link" href="{% url 'manage' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }} - Auto Accessories Store{% endblock %}
+{% block content %}
+<a class="link" href="{% url 'catalog' %}?category={{ product.category }}">&larr; Back to {{ product.category }}</a>
+<section class="detail">
+    {% if product.image %}<img class="photo big" src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="icon big">{{ product.icon }}</div>{% endif %}
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p class="muted">Category: {{ product.category }}</p>
+        <p>{{ product.description }}</p>
+        <p class="price">${{ product.price|floatformat:2 }}</p>
+        {% if product.stock > 0 %}
+            <p class="stock ok">{{ product.stock }} in stock</p>
+            <form method="post" action="{% url 'cart_add' product.id %}" class="inline-form">
+                {% csrf_token %}
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
+                <button type="submit">Add to cart</button>
+            </form>
+        {% else %}
+            <p class="stock out">Out of stock</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

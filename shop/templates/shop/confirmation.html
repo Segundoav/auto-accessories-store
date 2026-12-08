@@ -1,0 +1,27 @@
+{% extends "shop/base.html" %}
+{% block title %}Order confirmed - Auto Accessories Store{% endblock %}
+{% block content %}
+<h1>✅ Thank you! Your order is confirmed</h1>
+<p>Order number: <strong>#{{ order.id }}</strong></p>
+<p>Name: {{ order.customer_name }}<br>
+   Email: {{ order.customer_email }}<br>
+   Shipping to: {{ order.shipping_address }}</p>
+
+<table>
+    <thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>${{ item.unit_price|floatformat:2 }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.subtotal|floatformat:2 }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3" class="right"><strong>Total</strong></td><td><strong>${{ order.total|floatformat:2 }}</strong></td></tr>
+    </tfoot>
+</table>
+<p><a class="button" href="{% url 'catalog' %}">Continue shopping</a></p>
+{% endblock %}
